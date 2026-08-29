@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  tesseract-ocr:
+    build: .
+    container_name: tesseract_v5_service
+    ports:
+      - "8000:8000"
+    environment:
+      - TESSDATA_PREFIX=/usr/share/tesseract-ocr/5/tessdata
+      - OMP_NUM_THREADS=4
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 4G
