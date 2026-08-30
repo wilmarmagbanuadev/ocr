@@ -1,0 +1,18 @@
+services:
+  ocr-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: paddleocr_fastapi
+    ports:
+      - "8300:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True
+    volumes:
+      - .:/app
+      - paddle_models:/root/.paddlex
+    restart: unless-stopped
+
+volumes:
+  paddle_models:

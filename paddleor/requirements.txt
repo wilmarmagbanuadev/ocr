@@ -1,0 +1,7 @@
+paddleocr>=2.7.0
+opencv-python-headless
+fastapi
+uvicorn
+pillow
+pydantic
+requests

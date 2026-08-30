@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  ocr-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: easyocr_fastapi_app
+    ports:
+      - "8100:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Caches downloaded EasyOCR models locally so they survive restarts
+      - easyocr_models:/root/.EasyOCR
+    restart: unless-stopped
+
+volumes:
+  easyocr_models:
